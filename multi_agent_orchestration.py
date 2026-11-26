@@ -64,7 +64,7 @@ class Coordinator:
     def validate(self, topics):
         reply = ask(
             self.system_prompt,
-            f"Validate the topics: {topics} are not missed but dont go above 5 topics. if somethings is missing add to topics list. Only return topics list and nothing else. It should just a bulleted list of topics, not even a header",
+            f"Validate the topics: {topics} are not missed but dont go above 2 topics. if somethings is missing add to topics list. Only return topics list and nothing else. It should just a bulleted list of topics, not even a header",
         )
         return [line.strip("-* ").strip() for line in reply.splitlines() if line.strip()]
 
@@ -94,4 +94,4 @@ class Coordinator:
 
 
 coordinator = Coordinator(web_search_agent, doc_analysis_agent)
-print(coordinator.research("Prompt caching in large language model APIs"))
+print(coordinator.research("Research renewable energy technologies"))
