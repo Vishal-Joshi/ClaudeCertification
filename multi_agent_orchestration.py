@@ -56,7 +56,7 @@ class Coordinator:
     def decompose(self, topic):
         reply = ask(
             self.system_prompt,
-            f"Create a report on 'renewable energy technologies', list out 3-5 subtopics: {topic}\n"
+            f"Create a report on 'renewable energy technologies', list only 2 subtopics: {topic}\n"
             "Reply with only the subtopics, one per line, no numbering.",
         )
         return [line.strip("-* ").strip() for line in reply.splitlines() if line.strip()]
